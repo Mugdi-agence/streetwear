@@ -1,0 +1,204 @@
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--section-padding) clamp(20px, 3vw, 50px);
+    background: transparent;
+    mix-blend-mode: difference;
+    box-sizing: border-box;
+    transition: transform 0.4s ease;
+    transform: translateY(-100%);
+}
+
+.navbar.navbar--hidden {
+    transform: translateY(-100%);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+}
+
+.navbar-logo {
+    color: white;
+    font-family: 'basic';
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 100;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 32px);
+}
+
+.navbar-link {
+    color: rgba(255, 255, 255, 0.6);
+    font-family: "Barlow";
+    font-size: clamp(13px, 1.2vw, 16px);
+    letter-spacing: 2.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    width: auto;
+    height: auto;
+}
+
+.navbar-link:hover {
+    color: white;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 20px);
+}
+
+.navbar-cta {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 0.5rem clamp(1.25rem, 2vw, 2rem);
+    font-family: "Barlow";
+    font-size: clamp(13px, 1.2vw, 16px);
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    width: auto;
+    height: auto;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-cta::before {
+    content: "";
+    position: absolute;
+    top: 100%; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgb(255, 255, 255);
+    transition: 0.2s;
+    z-index: -1;
+}
+
+.navbar-cta:hover::before {
+    top: 0;
+}
+
+.navbar-cta:hover {
+    color: rgb(0, 0, 0);
+}
+
+.navbar-burger {
+    display: none;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.navbar-burger span,
+.navbar-burger span::before,
+.navbar-burger span::after {
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: white;
+    position: relative;
+    transition: 0.2s;
+}
+
+.navbar-burger span::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+}
+
+.navbar-burger span::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+}
+
+/* push page content below fixed navbar */
+header {
+    padding-top: clamp(70px, 8vw, 100px);
+}
+
+/* ============================================================
+   NAVBAR — RESPONSIVE
+   ============================================================ */
+@media (min-width: 900px) {
+    .navbar-barcode {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: #000000;
+        flex-direction: column;
+        justify-content: center;
+        gap: 32px;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        z-index: 99;
+    }
+
+    .navbar-links.navbar-links--open {
+        transform: translateX(0);
+    }
+
+    .navbar-link {
+        font-size: 24px;
+        letter-spacing: 4px;
+    }
+
+    .navbar-cta {
+        display: none;
+    }
+
+    .navbar-burger {
+        display: flex;
+    }
+
+    .navbar-burger.navbar-burger--open span {
+        background: transparent;
+    }
+
+    .navbar-burger.navbar-burger--open span::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    .navbar-burger.navbar-burger--open span::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+}
+
+@media (max-width: 390px) {
+    .navbar-logo {
+        font-size: 26px;
+    }
+}
